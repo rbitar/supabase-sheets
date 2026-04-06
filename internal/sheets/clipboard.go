@@ -174,6 +174,20 @@ func (m *model) deleteRows(startRow, count int) {
 	m.pushUndoState()
 	m.storeDeleteClipboard(clip)
 
+	// Track deleted PKs for Supabase sync
+	if m.supabase != nil && m.supabase.primaryKey != "" {
+		for i := startRow; i < startRow+count && i < len(m.supabase.rowPKs); i++ {
+			if pk := m.supabase.rowPKs[i]; pk != "" {
+				m.supabase.deletedPKs = append(m.supabase.deletedPKs, pk)
+			}
+		}
+		// Shift rowPKs
+		if startRow < len(m.supabase.rowPKs) {
+			end := min(startRow+count, len(m.supabase.rowPKs))
+			m.supabase.rowPKs = append(m.supabase.rowPKs[:startRow], m.supabase.rowPKs[end:]...)
+		}
+	}
+
 	shifted := make(map[cellKey]string, len(m.cells))
 	for key, value := range m.cells {
 		switch {

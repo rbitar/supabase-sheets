@@ -24,12 +24,13 @@ type supabaseTableInfo struct {
 }
 
 type supabaseState struct {
-	config     supabaseConfig
-	tables     []supabaseTableInfo
-	tableName  string
-	columns    []string
-	primaryKey string
-	rowPKs     []string // primary key value per data row
+	config      supabaseConfig
+	tables      []supabaseTableInfo
+	tableName   string
+	columns     []string
+	primaryKey  string
+	rowPKs      []string // primary key value per data row
+	deletedPKs  []string // PKs of rows deleted locally, pending sync
 }
 
 func newSupabaseConfig(projectRef, serviceKey string) supabaseConfig {

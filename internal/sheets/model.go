@@ -753,6 +753,14 @@ func (m *model) saveToSupabaseSync() error {
 		}
 	}
 
+	// Delete rows that were removed locally
+	for _, pk := range m.supabase.deletedPKs {
+		if err := deleteRow(m.supabase.config, m.supabase.tableName, m.supabase.primaryKey, pk); err != nil {
+			return fmt.Errorf("delete row %s: %w", pk, err)
+		}
+	}
+	m.supabase.deletedPKs = nil
+
 	m.dirtyCells = make(map[cellKey]bool)
 	return nil
 }
