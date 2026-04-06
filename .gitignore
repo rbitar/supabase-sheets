@@ -1,0 +1,7 @@
+*.csv
+!examples/budget.csv
+dist/
+/result
+/sheets
+/.direnv
+.env
