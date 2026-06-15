@@ -8,6 +8,13 @@ Explore and edit your Supabase tables in the terminal.
 </p>
 <br />
 
+## Features
+
+* Browse and edit any Supabase table without leaving the terminal
+* Vim-style navigation and editing keybindings
+* Save changes back to Supabase with `:w`
+* Full undo/redo, search, marks, and jump list
+
 ## Setup
 
 Create a `.env` file in the project directory (or export the variables):
