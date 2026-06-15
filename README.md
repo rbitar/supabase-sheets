@@ -79,6 +79,8 @@ go install github.com/maaslalani/sheets@main
 
 Built on top of [Sheets](https://github.com/maaslalani/sheets) by [Maas Lalani](https://github.com/maaslalani), a terminal spreadsheet application. The original vim-style navigation, editing, and TUI rendering come from that project.
 
+Maintained by [Frontend AI, Inc.](https://www.frontend.co)
+
 ## License
 
 [MIT](https://github.com/maaslalani/sheets/blob/master/LICENSE)
